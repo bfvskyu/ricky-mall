@@ -1,0 +1,68 @@
+###
+GET http://localhost:8080/api/auth/captcha
+Accept: Application/json
+
+###
+POST http://localhost:8080/api/auth/login
+Content-Type: Application/json
+
+{
+  "username": "admin",
+  "password": "123456",
+  "code": "C6r1",
+  "uuid": "e4f90b3b90bf419aa7c4be1afab73014"
+}
+
+###
+POST http://localhost:8080/api/auth/register
+Content-Type: Application/json
+
+{
+  "username": "qhh",
+  "password": "0304",
+  "confirmPassword": "0304",
+  "nickname": "nn",
+  "phone": "141432515"
+}
+
+###
+POST http://localhost:8080/api/order/create
+Content-Type: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+{
+  "productId": 7,
+  "buyQuantity": 2
+}
+
+###
+GET http://localhost:8080/api/product/top10
+Accept: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+###
+GET http://localhost:8080/api/order/cancel/1
+Accept: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+###
+POST http://localhost:8080/api/order/pay/18
+Content-Type: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+###
+GET http://localhost:8080/api/products/list?page=1&size=10&keyword=鼠标
+Accept: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+
+###
+PUT http://localhost:8080/api/products/update
+Content-Type: Application/json
+Authorization: 0872520b-fdf6-4bb2-a09d-8494f4c27777
+
+{
+  "id": 1,
+  "stock": 10,
+  "status": 1
+}
