@@ -102,19 +102,15 @@ const editForm = ref({
 async function fetchList() {
   loading.value = true
   try {
-    console.log("🚀 1. 准备向后端发送获取列表请求...");
     const res = await getProductList({
-      page: page.value,
-      size: size.value,
-      keyword: keyword.value
-    })
-    console.log("✅ 2. 请求成功！海关放行的数据是：", res);
-    //const data = res.data
-    tableData.value = res.records || [];
-    total.value = res.total || 0;
-    console.log("🎉 3. 表格数据赋值成功！当前表格数据：", tableData.value);
+         page: page.value, 
+         size: size.value, 
+         keyword: keyword.value 
+        })
+    // 💡 这里的 res 已经是解包后的 Page 对象
+    tableData.value = res.records || []
+    total.value = res.total || 0
   } catch (err) {
-    console.error("💥【前端红字大揭秘】捕获到致命错误：", err)
     ElMessage.error('获取商品列表失败')
   } finally {
     loading.value = false
