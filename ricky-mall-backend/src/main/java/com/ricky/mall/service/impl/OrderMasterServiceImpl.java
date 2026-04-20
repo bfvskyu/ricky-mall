@@ -1,6 +1,7 @@
 package com.ricky.mall.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import lombok.extern.slf4j.Slf4j;
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
@@ -17,6 +18,7 @@ import com.ricky.mall.model.entity.ProductInfo;
 import com.ricky.mall.model.entity.SysUser;
 import com.ricky.mall.service.OrderMasterService;
 import com.ricky.mall.service.ProductInfoService;
+import com.ricky.mall.service.SmsService;
 import jakarta.annotation.Resource;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -27,6 +29,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Service
+@Slf4j
 public class OrderMasterServiceImpl extends ServiceImpl<OrderMasterMapper,OrderMaster> implements OrderMasterService {
 @Resource
 private SysUserMapper sysUserMapper;
@@ -40,6 +43,9 @@ private StringRedisTemplate stringRedisTemplate;
 private ProductInfoService productInfoService;
 @Resource
 private RabbitTemplate rabbitTemplate;
+@Resource
+private SmsService smsService; // 💡 注入短信服务
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Result<String> createOrder(CreateOrderDto createOrderDto) {
@@ -134,5 +140,20 @@ private RabbitTemplate rabbitTemplate;
         wrapper.set("status", 1);
         this.update(wrapper);
         return Result.success("模拟支付成功，状态已更新为已支付！");
+    }
+    // 💡 这是一个专门用来测试异步的小实验方法
+    public String mockCreateOrder() {
+        log.info("🚀 [主业务] 用户点击了下单！当前主线程: {}", Thread.currentThread().getName());
+
+        // 1. 扣减库存 (极速)
+        // 2. 插入订单表 (极速)
+        String mockOrderId = "ORDER_2026_8888";
+
+        // 3. 【高潮来了】呼叫小弟去发短信，主线程绝不等待！
+        log.info("🚀 [主业务] 核心逻辑处理完毕，呼叫小弟去发短信...");
+        smsService.sendOrderSuccessSms("13812345678", mockOrderId);
+
+        log.info("🚀 [主业务] 已经把任务交给了小弟，主线程立刻返回成功给用户！");
+        return mockOrderId;
     }
 }
