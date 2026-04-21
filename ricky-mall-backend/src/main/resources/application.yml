@@ -25,3 +25,13 @@ mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+logging:
+  # 日志文件路径（相对于项目根目录）
+  file:
+    path: ./logs
+    name: ./logs/app.log
+  # 记录级别
+  level:
+    root: INFO
+    com.ricky.mall: DEBUG   # 你的包名，改成你自己的
+
